@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+.wrangler/
+.vercel/
+data/private/
+.dev.vars
+*.private.json
