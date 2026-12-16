@@ -7,7 +7,12 @@
     "directory": ".",
     "binding": "ASSETS",
     "run_worker_first": ["/api/*", "/data/private/*", "/worker/*", "/_headers"]
-  }
-  // Optional Private Dataset Gate (uncomment id after running `wrangler kv namespace create PRIVATE_DATA_KV`):
-  // ,"kv_namespaces": [{ "binding": "PRIVATE_DATA_KV", "id": "<YOUR_KV_NAMESPACE_ID>" }]
+  },
+  "kv_namespaces": [
+    {
+      "binding": "PRIVATE_DATA_KV",
+      "id": "2ba74d979f8847a781aba5304d101757",
+      "remote": true
+    }
+  ]
 }
