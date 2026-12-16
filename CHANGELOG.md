@@ -4,6 +4,16 @@ Tài liệu ghi nhận các cập nhật hướng người dùng của hệ th�
 
 ---
 
+## [1.2.0] - 2026-12-16
+
+### ✨ Tính năng mới
+
+- **Thêm giao diện cá nhân cho GV Hoang ([index-hoang.html](index-hoang.html))**:
+  - Hỗ trợ kiểm tra và đề xuất lịch cho **TH NCKH (`DS 14E`, `DS 14F`)** ưu tiên hoàn tất sớm trước Thi HK2 `W32–33` & TTTN `W34–43`, và **Khoa học tự nhiên (Toán-Lý-Hóa-Sinh) (`ĐD 21M`, `21N`, `21O`, `21P`, 15h/nhóm)** xếp nối tiếp ngay sau khi hoàn tất `DS 14` (hoặc dời cuối khung `W39–42` trước GDQP `W43–44`).
+  - Tự động bổ sung ánh xạ môn `KHTN` và quy tắc KHDT chuẩn cho `ĐD 21M–P` (`khdt_2026_2027.js`), giữ nguyên hoàn toàn cấu hình 4 GV mặc định trên `index.html`.
+
+---
+
 ## [1.1.0] - 2026-12-16
 
 ### 🔒 Bảo mật & Riêng tư dữ liệu

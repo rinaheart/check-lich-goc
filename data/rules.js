@@ -54,6 +54,13 @@ window.HK2_RULES = {
       "fontHex": "#0F172A",
       "fontArgb": "FF0F172A",
       "label": "Xanh lam nhạt (Ngoài giờ: DS 14A, DS 15A)"
+    },
+    "Hoang": {
+      "hex": "#99CCFF",
+      "argb": "FF99CCFF",
+      "fontHex": "#0F172A",
+      "fontArgb": "FF0F172A",
+      "label": "Xanh dương (Hoang)"
     }
   },
   "afterHoursClasses": [
@@ -216,6 +223,16 @@ window.HK2_RULES = {
         "Y đức"
       ],
       "requiresGroup": false
+    },
+    {
+      "id": "khtn",
+      "canonical": "Khoa học tự nhiên (Toán-Lý-Hóa-Sinh)",
+      "matchType": "contains",
+      "patterns": [
+        "KHTN",
+        "Khoa học tự nhiên"
+      ],
+      "requiresGroup": false
     }
   ],
   "sessionSplits": [
@@ -228,6 +245,71 @@ window.HK2_RULES = {
       "mode": "last_n",
       "count": 4,
       "note": "Duy chỉ dạy 4 buổi sau"
+    }
+  ],
+  "extraTeachers": [
+    "Hoang"
+  ],
+  "extraAssignments": [
+    {
+      "teacher": "Hoang",
+      "subject": "Thực hành NCKH",
+      "classRaw": "DS 14E",
+      "classNorm": "DS 14E",
+      "lt": 15,
+      "th": 30,
+      "total": 45,
+      "note": "Ưu tiên 1: trước TTTN W34-43 & Thi HK2 W32-33"
+    },
+    {
+      "teacher": "Hoang",
+      "subject": "Thực hành NCKH",
+      "classRaw": "DS 14F",
+      "classNorm": "DS 14F",
+      "lt": 15,
+      "th": 30,
+      "total": 45,
+      "note": "Ưu tiên 1: trước TTTN W34-43 & Thi HK2 W32-33"
+    },
+    {
+      "teacher": "Hoang",
+      "subject": "Khoa học tự nhiên (Toán-Lý-Hóa-Sinh)",
+      "classRaw": "ĐD 21M",
+      "classNorm": "ĐD 21M",
+      "lt": 15,
+      "th": 0,
+      "total": 15,
+      "note": "Ưu tiên 2: xếp sau DS 14 (15h/nhóm)"
+    },
+    {
+      "teacher": "Hoang",
+      "subject": "Khoa học tự nhiên (Toán-Lý-Hóa-Sinh)",
+      "classRaw": "ĐD 21N",
+      "classNorm": "ĐD 21N",
+      "lt": 15,
+      "th": 0,
+      "total": 15,
+      "note": "Ưu tiên 2: xếp sau DS 14 (15h/nhóm)"
+    },
+    {
+      "teacher": "Hoang",
+      "subject": "Khoa học tự nhiên (Toán-Lý-Hóa-Sinh)",
+      "classRaw": "ĐD 21O",
+      "classNorm": "ĐD 21O",
+      "lt": 15,
+      "th": 0,
+      "total": 15,
+      "note": "Ưu tiên 2: xếp sau DS 14 (15h/nhóm)"
+    },
+    {
+      "teacher": "Hoang",
+      "subject": "Khoa học tự nhiên (Toán-Lý-Hóa-Sinh)",
+      "classRaw": "ĐD 21P",
+      "classNorm": "ĐD 21P",
+      "lt": 15,
+      "th": 0,
+      "total": 15,
+      "note": "Ưu tiên 2: xếp sau DS 14 (15h/nhóm)"
     }
   ]
 };

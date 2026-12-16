@@ -3,7 +3,7 @@
   "use strict";
 
   const MAX_WORKSHEET_ROWS = 5000;
-  const MAX_WORKSHEET_COLS = 200;
+  const MAX_WORKSHEET_COLS = 500;
   const MAX_TEACHER_CLONE_ROWS = 2000;
 
   function getEngine() {
@@ -273,8 +273,12 @@
     const ws = wb.getWorksheet("@2026") || wb.worksheets[0];
     const maxR = Math.min(ws.rowCount, MAX_WORKSHEET_ROWS);
     const maxC = Math.min(ws.columnCount, MAX_WORKSHEET_COLS);
-    const targetTeachers = new Set(rules.teachers);
-    const ignoreSubs = new Set(rules.ignoreSubjects);
+    const allRuleTeachers = [
+      ...(Array.isArray(rules.teachers) ? rules.teachers : []),
+      ...(Array.isArray(rules.extraTeachers) ? rules.extraTeachers : []),
+    ];
+    const targetTeachers = new Set(allRuleTeachers);
+    const ignoreSubs = new Set(rules.ignoreSubjects || []);
 
     const headers = {};
     const r1 = ws.getRow(1);
@@ -367,7 +371,7 @@
         const rawGv = normWs(row.getCell(colTGv).value);
         const rawWk = normWs(row.getCell(colTWeeks).value);
         if (!rawGv && !rawWk) continue;
-        const teacher = matchTeacherName(rawGv, rules.teachers);
+        const teacher = matchTeacherName(rawGv, allRuleTeachers);
         if (!teacher) continue;
         const rawCls = colTLop ? normWs(row.getCell(colTLop).value) : "";
         const rawSite = colTSite ? normWs(row.getCell(colTSite).value) : "";
@@ -379,6 +383,30 @@
           site: rawSite,
           weeksRaw: rawWk,
           weeks: wkList,
+        });
+      }
+    }
+
+    if (Array.isArray(rules.extraAssignments)) {
+      const seenExtra = new Set(
+        scheduledAssignments.map((a) => `${a.teacher}|${a.subject}|${a.classNorm}`)
+      );
+      let nextRow = maxR + 1;
+      for (const ea of rules.extraAssignments) {
+        if (!ea || !ea.teacher || !ea.subject || !ea.classNorm) continue;
+        const k = `${ea.teacher}|${ea.subject}|${ea.classNorm}`;
+        if (seenExtra.has(k)) continue;
+        seenExtra.add(k);
+        scheduledAssignments.push({
+          row: ea.row || nextRow++,
+          teacher: ea.teacher,
+          subject: ea.subject,
+          classRaw: ea.classRaw || ea.classNorm,
+          classNorm: ea.classNorm,
+          lt: Number(ea.lt) || 0,
+          th: Number(ea.th) || 0,
+          total: Number(ea.total) || (Number(ea.lt) || 0) + (Number(ea.th) || 0),
+          note: ea.note || "",
         });
       }
     }
@@ -419,9 +447,34 @@
       filterBlockWeeks,
     } = eng._internal;
 
+    const mergedAssigns = Array.isArray(scheduledAssignments) ? scheduledAssignments.slice() : [];
+    if (rules && Array.isArray(rules.extraAssignments)) {
+      const seenAssign = new Set(
+        mergedAssigns.map((a) => `${a.teacher}|${a.subject}|${a.classNorm}`)
+      );
+      let nextRow = 900;
+      for (const ea of rules.extraAssignments) {
+        if (!ea || !ea.teacher || !ea.subject || !ea.classNorm) continue;
+        const k = `${ea.teacher}|${ea.subject}|${ea.classNorm}`;
+        if (seenAssign.has(k)) continue;
+        seenAssign.add(k);
+        mergedAssigns.push({
+          row: ea.row || nextRow++,
+          teacher: ea.teacher,
+          subject: ea.subject,
+          classRaw: ea.classRaw || ea.classNorm,
+          classNorm: ea.classNorm,
+          lt: Number(ea.lt) || 0,
+          th: Number(ea.th) || 0,
+          total: Number(ea.total) || (Number(ea.lt) || 0) + (Number(ea.th) || 0),
+          note: ea.note || "",
+        });
+      }
+    }
+
     const warnings = [];
     const assignLookup = new Map();
-    for (const a of scheduledAssignments) {
+    for (const a of mergedAssigns) {
       const k = `${a.subject}|${a.classNorm}`;
       if (!assignLookup.has(k)) assignLookup.set(k, []);
       assignLookup.get(k).push(a);
@@ -593,7 +646,7 @@
       sourceFiles: fileNames,
       warnings: Array.from(new Set(warnings)).sort(),
       rawBlocks: matchedBlocks,
-      allAssignments: scheduledAssignments,
+      allAssignments: mergedAssigns,
       allNonScheduleItems: nonScheduleItems,
       khdtTtcd: options.khdtTtcd || null,
       khdtCalendar: options.khdtCalendar || root.HK2_KHDT || null,

@@ -1247,6 +1247,8 @@
         : requirePreTtcd;
     const pDs14Early = Boolean(ttcdOptions.preferDs14Early);
     const pDs15Late = Boolean(ttcdOptions.preferDs15Late);
+    const pKhtnAfterDs14 = Boolean(ttcdOptions.preferKhtnAfterDs14);
+    const pKhtnLate = Boolean(ttcdOptions.preferKhtnLate);
     const pMon = Boolean(ttcdOptions.avoidTtcdMonAm);
     const pFri = Boolean(ttcdOptions.avoidTtcdFriPm);
     const pAvoidAh3Shift = Boolean(ttcdOptions.avoidAfterHours3ShiftDay);
@@ -1356,6 +1358,20 @@
           const endW = candOccs[j0].w;
           if (startW < postTtcdWeek) return 100 + (postTtcdWeek - startW);
           return (startW - postTtcdWeek) * 10 + endW;
+        }
+        return 0;
+      };
+      let ds14TargetEndW = 29;
+      const calcKhtnPrio = (candOccs, i0, j0, rawTotalLen, isKhtnFlag) => {
+        if (!isKhtnFlag) return 0;
+        if (pKhtnLate) {
+          return rawTotalLen - 1 - j0;
+        }
+        if (pKhtnAfterDs14) {
+          const startW = candOccs[i0].w;
+          const endW = candOccs[j0].w;
+          if (startW <= ds14TargetEndW) return 100 + (ds14TargetEndW + 1 - startW);
+          return (startW - ds14TargetEndW - 1) * 10 + endW;
         }
         return 0;
       };
@@ -1507,12 +1523,14 @@
         const isDs14 = /^DS 14/i.test(a.classNorm) && a.subject === "Thực hành NCKH";
         const isDs15 = /^DS 15/i.test(a.classNorm) && a.subject === "Thực hành NCKH";
         const isDs15Day = isDs15 && !isAfterHoursClass(a.classNorm, afterHoursRulesObj);
+        const isKhtn = /khoa học tự nhiên|\bkhtn\b/i.test(a.subject || "");
         const winKeys = wins.map(([i, j]) => winSlotKeys(occs, i, j));
         const ltHours = Number(a.lt) || 0;
         const winTtcd = wins.map(([i, j]) => calcWinTtcd(occs, i, j, ltHours));
         const winPrio = wins.map(([i0, j0]) => ({
           ds14: pDs14Early && isDs14 ? occs[i0].w : 0,
           ds15: calcDs15Prio(occs, i0, j0, rawOccs.length, isDs15, isDs15Day),
+          khtn: calcKhtnPrio(occs, i0, j0, rawOccs.length, isKhtn),
         }));
         const allK = new Set();
         winKeys.forEach((ks) => ks.forEach((k) => allK.add(k)));
@@ -1533,6 +1551,7 @@
           isDs14,
           isDs15,
           isDs15Day,
+          isKhtn,
           slack: wins.length,
         });
       }
@@ -1565,6 +1584,7 @@
             it.winPrio = fFiltered.wins.map(([i0, j0]) => ({
               ds14: pDs14Early && it.isDs14 ? candOccs[i0].w : 0,
               ds15: calcDs15Prio(candOccs, i0, j0, it.rawOccs.length, it.isDs15, it.isDs15Day),
+              khtn: calcKhtnPrio(candOccs, i0, j0, it.rawOccs.length, it.isKhtn),
             }));
             const nextAllK = new Set();
             it.winKeys.forEach((ks) => ks.forEach((k) => nextAllK.add(k)));
@@ -1600,6 +1620,7 @@
               it.winPrio = fFiltered.wins.map(([i0, j0]) => ({
                 ds14: pDs14Early && it.isDs14 ? candOccs[i0].w : 0,
                 ds15: calcDs15Prio(candOccs, i0, j0, it.rawOccs.length, it.isDs15, it.isDs15Day),
+                khtn: calcKhtnPrio(candOccs, i0, j0, it.rawOccs.length, it.isKhtn),
               }));
               const nextAllK = new Set();
               it.winKeys.forEach((ks) => ks.forEach((k) => nextAllK.add(k)));
@@ -1678,6 +1699,26 @@
       }
       if (lockedLatePreTtcd) {
         runFixedSlotAvoidancePass();
+      }
+
+      const ds14Items = items.filter((it) => it.isDs14 && it.wins.length);
+      if (ds14Items.length) {
+        ds14TargetEndW = Math.max(
+          ...ds14Items.map((it) =>
+            pDs14Early
+              ? Math.min(...it.wins.map(([, j0]) => it.occs[j0].w))
+              : it.occs[it.wins[0][1]].w
+          )
+        );
+        for (const it of items) {
+          if (it.isKhtn) {
+            it.winPrio = it.wins.map(([i0, j0]) => ({
+              ds14: pDs14Early && it.isDs14 ? it.occs[i0].w : 0,
+              ds15: calcDs15Prio(it.occs, i0, j0, it.rawOccs.length, it.isDs15, it.isDs15Day),
+              khtn: calcKhtnPrio(it.occs, i0, j0, it.rawOccs.length, true),
+            }));
+          }
+        }
       }
 
       const rawCfSessions = new Set();
@@ -1760,6 +1801,7 @@
               pFull ? tt.wd : 0,
               pr.ds14,
               pr.ds15,
+              pr.khtn || 0,
               pMon ? tt.mon : 0,
               pFri ? tt.fri : 0,
               i0 === 0 || j0 === nOccs - 1 ? 0 : 1,
@@ -1794,6 +1836,7 @@
         const sufWd = new Array(comp.length + 1).fill(0);
         const sufDs14 = new Array(comp.length + 1).fill(0);
         const sufDs15 = new Array(comp.length + 1).fill(0);
+        const sufKhtn = new Array(comp.length + 1).fill(0);
         const sufMonFri = new Array(comp.length + 1).fill(0);
         for (let k = comp.length - 1; k >= 0; k--) {
           const itK = items[comp[k]];
@@ -1804,6 +1847,7 @@
           sufWd[k] = sufWd[k + 1] + (pFull ? Math.min(...wt.map((x) => x.wd)) : 0);
           sufDs14[k] = sufDs14[k + 1] + Math.min(...wp.map((x) => x.ds14));
           sufDs15[k] = sufDs15[k + 1] + Math.min(...wp.map((x) => x.ds15));
+          sufKhtn[k] = sufKhtn[k + 1] + Math.min(...wp.map((x) => x.khtn || 0));
           sufMonFri[k] =
             sufMonFri[k + 1] +
             Math.min(...wt.map((x) => (pMon ? x.mon : 0) + (pFri ? x.fri : 0)));
@@ -1816,12 +1860,14 @@
           sufWd[0],
           sufDs14[0],
           sufDs15[0],
+          sufKhtn[0],
           sufMonFri[0],
         ];
 
         const slotCounts = new Map();
         const sessCf = new Map();
         let bestSc = [
+          Infinity,
           Infinity,
           Infinity,
           Infinity,
@@ -1859,7 +1905,8 @@
           bestSc[5] === theoLb[5] &&
           bestSc[6] === theoLb[6] &&
           bestSc[7] === theoLb[7] &&
-          bestSc[8] === 0;
+          bestSc[8] === theoLb[8] &&
+          bestSc[9] === 0;
 
         const dfs = (
           pos,
@@ -1870,6 +1917,7 @@
           curWd,
           curDs14,
           curDs15,
+          curKhtn,
           curMonFri,
           curEp,
           curSt
@@ -1884,9 +1932,10 @@
             curWd + sufWd[pos],
             curDs14 + sufDs14[pos],
             curDs15 + sufDs15[pos],
+            curKhtn + sufKhtn[pos],
             curMonFri + sufMonFri[pos],
           ];
-          if (isTupleGreater(lbVec, bestSc, 8)) return;
+          if (isTupleGreater(lbVec, bestSc, 9)) return;
           if (pos === comp.length) {
             const sc = [
               curCf,
@@ -1896,6 +1945,7 @@
               curWd,
               curDs14,
               curDs15,
+              curKhtn,
               curMonFri,
               curEp,
               curSt,
@@ -1943,6 +1993,7 @@
               pFull ? tt.wd : 0,
               pr.ds14,
               pr.ds15,
+              pr.khtn || 0,
               (pMon ? tt.mon : 0) + (pFri ? tt.fri : 0),
               ep,
               i0,
@@ -1961,7 +2012,8 @@
               a[7] - b[7] ||
               a[8] - b[8] ||
               a[9] - b[9] ||
-              a[10] - b[10]
+              a[10] - b[10] ||
+              a[11] - b[11]
           );
 
           for (const [
@@ -1972,6 +2024,7 @@
             awd,
             ads14,
             ads15,
+            akhtn,
             amonFri,
             ep,
             i0,
@@ -1985,9 +2038,10 @@
               curWd + awd + sufWd[pos + 1],
               curDs14 + ads14 + sufDs14[pos + 1],
               curDs15 + ads15 + sufDs15[pos + 1],
+              curKhtn + akhtn + sufKhtn[pos + 1],
               curMonFri + amonFri + sufMonFri[pos + 1],
             ];
-            if (isTupleGreater(nextLb, bestSc, 8)) continue;
+            if (isTupleGreater(nextLb, bestSc, 9)) continue;
             const ks = it.winKeys[wi];
             let newCf = curCf;
             for (const k of ks) {
@@ -2010,6 +2064,7 @@
               curWd + awd,
               curDs14 + ads14,
               curDs15 + ads15,
+              curKhtn + akhtn,
               curMonFri + amonFri,
               curEp + ep,
               curSt + i0
@@ -2026,7 +2081,7 @@
           }
         };
 
-        dfs(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+        dfs(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
         for (let pos = 0; pos < comp.length; pos++) {
           chosen[comp[pos]] = bestAssign[pos];
         }
@@ -2435,7 +2490,11 @@
             ? `${needCnt} buổi sau (càng muộn càng tốt trước W${it.ttcdDeadline}; phần còn lại GV khác dạy)`
             : `${reason}; học LT trước W${it.ttcdDeadline}`;
         } else if (it.isDs14 && pDs14Early) {
-          reasonOut = `${reason}; ưu tiên xếp đầu kỳ`;
+          reasonOut = `${reason}; ưu tiên 1: hoàn tất trước Thi HK2 W32–33 & TTTN W34–43`;
+        } else if (it.isKhtn && pKhtnLate) {
+          reasonOut = `${reason}; ưu tiên 2: gom cuối khung W39–42 (trước GDQP W43–44)`;
+        } else if (it.isKhtn && pKhtnAfterDs14) {
+          reasonOut = `${reason}; ưu tiên 2: xếp sau khi xong DS 14 (sau W${ds14TargetEndW})`;
         } else if (it.isDs15 && pDs15Late && !it.optimizedAfterHoursComfort) {
           reasonOut = it.isDs15Day
             ? `${reason}; bắt đầu từ W${postTtcdWeek} (sau TTCĐ), dư tuần đệm trước thi HK2`
@@ -3005,6 +3064,8 @@
       requireHs13PreTtcd,
       preferDs14Early: Boolean(options.preferDs14Early),
       preferDs15Late: Boolean(options.preferDs15Late),
+      preferKhtnAfterDs14: Boolean(options.preferKhtnAfterDs14),
+      preferKhtnLate: Boolean(options.preferKhtnLate),
       avoidAfterHours3ShiftDay: Boolean(options.avoidAfterHours3ShiftDay),
       avoidPreTetW22: options.avoidPreTetW22 !== false,
       preTetWeek,

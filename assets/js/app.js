@@ -11,6 +11,8 @@
   }
   const SINGLE_TEACHER = (document.documentElement.dataset.singleTeacher || "").trim();
   const IS_SINGLE_TEACHER = Boolean(SINGLE_TEACHER);
+  const IS_DUY_SINGLE = IS_SINGLE_TEACHER && SINGLE_TEACHER === "Duy";
+  const IS_HOANG_SINGLE = IS_SINGLE_TEACHER && SINGLE_TEACHER === "Hoang";
   const STORAGE_PREFIX = IS_SINGLE_TEACHER
     ? `tdy_hk2_${SINGLE_TEACHER.toLowerCase()}_`
     : "tdy_hk2_";
@@ -33,6 +35,7 @@
         "Hòa": { hex: "#FCE7F3", border: "#BE185D", fontHex: "#831843" },
         "Lài": { hex: "#DCFCE7", border: "#15803D", fontHex: "#14532D" },
         "Nhàn": { hex: "#E0F2FE", border: "#0369A1", fontHex: "#0C4A6E" },
+        Hoang: { hex: "#DBEAFE", border: "#1D4ED8", fontHex: "#1E3A8A" },
         AFTER_HOURS: { hex: "#CCFBF1", border: "#0F766E", fontHex: "#115E59" },
         CONFLICT: { hex: "#B91C1C", border: "#7F1D1D", fontHex: "#FFFFFF" },
       },
@@ -41,6 +44,7 @@
         "Hòa": { hex: "#500724", border: "#F472B6", fontHex: "#FCE7F3" },
         "Lài": { hex: "#052E16", border: "#4ADE80", fontHex: "#DCFCE7" },
         "Nhàn": { hex: "#082F49", border: "#38BDF8", fontHex: "#E0F2FE" },
+        Hoang: { hex: "#172554", border: "#60A5FA", fontHex: "#DBEAFE" },
         AFTER_HOURS: { hex: "#042F2E", border: "#2DD4BF", fontHex: "#CCFBF1" },
         CONFLICT: { hex: "#991B1B", border: "#F87171", fontHex: "#FFFFFF" },
       },
@@ -52,6 +56,7 @@
         "Hòa": { hex: "#FFE4E6", border: "#BE123C", fontHex: "#881337" },
         "Lài": { hex: "#D1FAE5", border: "#047857", fontHex: "#064E3B" },
         "Nhàn": { hex: "#FFEDD5", border: "#C2410C", fontHex: "#7C2D12" },
+        Hoang: { hex: "#CCFBF1", border: "#0F766E", fontHex: "#115E59" },
         AFTER_HOURS: { hex: "#CCFBF1", border: "#0F766E", fontHex: "#115E59" },
         CONFLICT: { hex: "#9A3412", border: "#7C2D12", fontHex: "#FFFFFF" },
       },
@@ -60,6 +65,7 @@
         "Hòa": { hex: "#4C0519", border: "#FB7185", fontHex: "#FFE4E6" },
         "Lài": { hex: "#064E3B", border: "#34D399", fontHex: "#D1FAE5" },
         "Nhàn": { hex: "#431407", border: "#FB923C", fontHex: "#FFEDD5" },
+        Hoang: { hex: "#042F2E", border: "#2DD4BF", fontHex: "#CCFBF1" },
         AFTER_HOURS: { hex: "#042F2E", border: "#2DD4BF", fontHex: "#CCFBF1" },
         CONFLICT: { hex: "#9A3412", border: "#FDBA74", fontHex: "#FFFFFF" },
       },
@@ -71,6 +77,7 @@
         "Hòa": { hex: "#FFE4E6", border: "#BE123C", fontHex: "#881337" },
         "Lài": { hex: "#CCFBF1", border: "#0F766E", fontHex: "#134E4A" },
         "Nhàn": { hex: "#FEF9C3", border: "#A16207", fontHex: "#713F12" },
+        Hoang: { hex: "#E0F2FE", border: "#0369A1", fontHex: "#0C4A6E" },
         AFTER_HOURS: { hex: "#FFEDD5", border: "#C2410C", fontHex: "#7C2D12" },
         CONFLICT: { hex: "#991B1B", border: "#7F1D1D", fontHex: "#FFFFFF" },
       },
@@ -79,6 +86,7 @@
         "Hòa": { hex: "#4C0519", border: "#FB7185", fontHex: "#FFE4E6" },
         "Lài": { hex: "#042F2E", border: "#2DD4BF", fontHex: "#CCFBF1" },
         "Nhàn": { hex: "#422006", border: "#FACC15", fontHex: "#FEF9C3" },
+        Hoang: { hex: "#082F49", border: "#38BDF8", fontHex: "#E0F2FE" },
         AFTER_HOURS: { hex: "#431407", border: "#FB923C", fontHex: "#FFEDD5" },
         CONFLICT: { hex: "#991B1B", border: "#FCA5A5", fontHex: "#FFFFFF" },
       },
@@ -90,6 +98,7 @@
         "Hòa": { hex: "#FDE2E4", border: "#BE123C", fontHex: "#881337" },
         "Lài": { hex: "#D1FAE5", border: "#047857", fontHex: "#064E3B" },
         "Nhàn": { hex: "#E0F2FE", border: "#0369A1", fontHex: "#0C4A6E" },
+        Hoang: { hex: "#DBEAFE", border: "#1D4ED8", fontHex: "#1E3A8A" },
         AFTER_HOURS: { hex: "#CCFBF1", border: "#0F766E", fontHex: "#115E59" },
         CONFLICT: { hex: "#9F1239", border: "#881337", fontHex: "#FFFFFF" },
       },
@@ -98,6 +107,7 @@
         "Hòa": { hex: "#4C0519", border: "#FB7185", fontHex: "#FDE2E4" },
         "Lài": { hex: "#064E3B", border: "#34D399", fontHex: "#D1FAE5" },
         "Nhàn": { hex: "#0C4A6E", border: "#38BDF8", fontHex: "#E0F2FE" },
+        Hoang: { hex: "#172554", border: "#60A5FA", fontHex: "#DBEAFE" },
         AFTER_HOURS: { hex: "#042F2E", border: "#2DD4BF", fontHex: "#CCFBF1" },
         CONFLICT: { hex: "#9F1239", border: "#FDA4AF", fontHex: "#FFFFFF" },
       },
@@ -109,6 +119,7 @@
         "Hòa": { hex: "#FF99CC", border: "#BE185D", fontHex: "#111827" },
         "Lài": { hex: "#99FF33", border: "#3F6212", fontHex: "#111827" },
         "Nhàn": { hex: "#CCFFFF", border: "#0E7490", fontHex: "#111827" },
+        Hoang: { hex: "#99CCFF", border: "#1D4ED8", fontHex: "#0F172A" },
         AFTER_HOURS: { hex: "#B8D8FF", border: "#1D4ED8", fontHex: "#0F172A" },
         CONFLICT: { hex: "#CC0000", border: "#7F1D1D", fontHex: "#FFFFFF" },
       },
@@ -117,6 +128,7 @@
         "Hòa": { hex: "#FF99CC", border: "#DB2777", fontHex: "#111827" },
         "Lài": { hex: "#99FF33", border: "#4D7C0F", fontHex: "#111827" },
         "Nhàn": { hex: "#CCFFFF", border: "#0891B2", fontHex: "#111827" },
+        Hoang: { hex: "#1E3A8A", border: "#93C5FD", fontHex: "#DBEAFE" },
         AFTER_HOURS: { hex: "#1E3A8A", border: "#93C5FD", fontHex: "#DBEAFE" },
         CONFLICT: { hex: "#B91C1C", border: "#FCA5A5", fontHex: "#FFFFFF" },
       },
@@ -182,7 +194,10 @@
     JSON.parse(JSON.stringify(rules.sessionSplits || []))
   );
   const initTeachersStore = loadStorage(TEACHERS_STORAGE_KEY, null);
-  const validTeacherSet = new Set(rules.teachers || []);
+  const validTeacherSet = new Set([
+    ...(rules.teachers || []),
+    ...(rules.extraTeachers || []),
+  ]);
   const sanitizeTeacherList = (arr, fallback) => {
     if (!Array.isArray(arr)) return fallback.slice();
     return Array.from(new Set(arr.filter((t) => validTeacherSet.has(t))));
@@ -208,7 +223,7 @@
     : (rules.teachers || []).slice();
   const initTtcdPrefs = loadStorage(
     TTCD_PREFS_STORAGE_KEY,
-    IS_SINGLE_TEACHER
+    IS_DUY_SINGLE
       ? {
           requireCsskFirst2w: true,
           avoidTtcdBatchStartMonAm: true,
@@ -217,7 +232,25 @@
           requireHs13PreTtcd: true,
           preferDs14Early: false,
           preferDs15Late: true,
+          preferKhtnAfterDs14: false,
+          preferKhtnLate: false,
           avoidAfterHours3ShiftDay: true,
+          avoidPreTetW22: true,
+          avoidTtcdMonAm: false,
+          avoidTtcdFriPm: false,
+        }
+      : IS_HOANG_SINGLE
+      ? {
+          requireCsskFirst2w: false,
+          avoidTtcdBatchStartMonAm: false,
+          avoidTtcdBatchEndFriPm: false,
+          avoidTtcdFull: false,
+          requireHs13PreTtcd: false,
+          preferDs14Early: true,
+          preferDs15Late: false,
+          preferKhtnAfterDs14: true,
+          preferKhtnLate: false,
+          avoidAfterHours3ShiftDay: false,
           avoidPreTetW22: true,
           avoidTtcdMonAm: false,
           avoidTtcdFriPm: false,
@@ -230,6 +263,8 @@
           requireHs13PreTtcd: true,
           preferDs14Early: false,
           preferDs15Late: false,
+          preferKhtnAfterDs14: false,
+          preferKhtnLate: false,
           avoidAfterHours3ShiftDay: false,
           avoidPreTetW22: true,
           avoidTtcdMonAm: false,
@@ -270,31 +305,39 @@
     avoidTtcdBatchStartMonAm:
       initTtcdPrefs && typeof initTtcdPrefs.avoidTtcdBatchStartMonAm === "boolean"
         ? initTtcdPrefs.avoidTtcdBatchStartMonAm
-        : IS_SINGLE_TEACHER,
+        : IS_DUY_SINGLE,
     avoidTtcdBatchEndFriPm:
       initTtcdPrefs && typeof initTtcdPrefs.avoidTtcdBatchEndFriPm === "boolean"
         ? initTtcdPrefs.avoidTtcdBatchEndFriPm
-        : IS_SINGLE_TEACHER,
+        : IS_DUY_SINGLE,
     avoidTtcdFull:
       initTtcdPrefs && typeof initTtcdPrefs.avoidTtcdFull === "boolean"
         ? initTtcdPrefs.avoidTtcdFull
-        : IS_SINGLE_TEACHER,
+        : IS_DUY_SINGLE,
     requireHs13PreTtcd:
       initTtcdPrefs && typeof initTtcdPrefs.requireHs13PreTtcd === "boolean"
         ? initTtcdPrefs.requireHs13PreTtcd
-        : true,
+        : IS_DUY_SINGLE || !IS_SINGLE_TEACHER,
     preferDs14Early:
       initTtcdPrefs && typeof initTtcdPrefs.preferDs14Early === "boolean"
         ? initTtcdPrefs.preferDs14Early
-        : false,
+        : IS_HOANG_SINGLE,
     preferDs15Late:
       initTtcdPrefs && typeof initTtcdPrefs.preferDs15Late === "boolean"
         ? initTtcdPrefs.preferDs15Late
-        : IS_SINGLE_TEACHER,
+        : IS_DUY_SINGLE,
+    preferKhtnAfterDs14:
+      initTtcdPrefs && typeof initTtcdPrefs.preferKhtnAfterDs14 === "boolean"
+        ? initTtcdPrefs.preferKhtnAfterDs14
+        : IS_HOANG_SINGLE,
+    preferKhtnLate:
+      initTtcdPrefs && typeof initTtcdPrefs.preferKhtnLate === "boolean"
+        ? initTtcdPrefs.preferKhtnLate
+        : false,
     avoidAfterHours3ShiftDay:
       initTtcdPrefs && typeof initTtcdPrefs.avoidAfterHours3ShiftDay === "boolean"
         ? initTtcdPrefs.avoidAfterHours3ShiftDay
-        : IS_SINGLE_TEACHER,
+        : IS_DUY_SINGLE,
     avoidPreTetW22:
       initTtcdPrefs && typeof initTtcdPrefs.avoidPreTetW22 === "boolean"
         ? initTtcdPrefs.avoidPreTetW22
@@ -500,6 +543,8 @@
       requireHs13PreTtcd: state.requireHs13PreTtcd,
       preferDs14Early: state.preferDs14Early,
       preferDs15Late: state.preferDs15Late,
+      preferKhtnAfterDs14: state.preferKhtnAfterDs14,
+      preferKhtnLate: state.preferKhtnLate,
       avoidAfterHours3ShiftDay: state.avoidAfterHours3ShiftDay,
       avoidPreTetW22: state.avoidPreTetW22,
       avoidTtcdMonAm: state.avoidTtcdMonAm,
@@ -1592,6 +1637,7 @@
   function shortSubjectName(subject) {
     if (subject === "CSSK cộng đồng") return "CSSKCĐ";
     if (subject === "Thực hành NCKH") return "TH NCKH";
+    if (/khoa học tự nhiên/i.test(subject || "")) return "KHTN (Toán-Lý-Hóa-Sinh)";
     return subject || "";
   }
 
@@ -1601,6 +1647,7 @@
     if (/^HS\s*13(?!\d)/i.test(s)) return 1;
     if (/^DS\s*14(?!\d)/i.test(s)) return 2;
     if (/^DS\s*15(?!\d)/i.test(s)) return 3;
+    if (/^ĐD\s*21(?!\d)/i.test(s)) return 4;
     return 10;
   }
 
@@ -2152,7 +2199,7 @@
           else if (it.priorityLevel === "high") prioCls = "status-warn";
           else if (it.priorityLevel === "medium") prioCls = "status-ok";
           const surpCls = it.surplus === 0 ? "status-ok" : "status-neutral";
-          const ttcdCell = IS_SINGLE_TEACHER
+          const ttcdCell = IS_DUY_SINGLE
             ? (() => {
                 const badges = [];
                 if (it.theoryRuleKind === "first_n_weeks") {
@@ -2232,7 +2279,7 @@
       ? `Đang áp dụng <strong>Gợi ý tự động của App</strong> (${totalRules} điều kiện, giảm ${totalReduced} ca trùng so với lịch gốc) cho toàn bộ Lưới lịch, Thống kê, Xung đột và Xuất Excel.`
       : `Đang dùng <strong>Cài đặt cá nhân của bạn</strong> (mục ${IS_SINGLE_TEACHER ? "3" : "4"} trong Cài đặt). Tick bật ở trên để áp dụng ngay gợi ý tự động của App (giảm ${totalRawCf} ⟶ ${totalOptCf} ca trùng).`;
 
-    if (IS_SINGLE_TEACHER) {
+    if (IS_DUY_SINGLE) {
       const tp = teacherPlans[0] || {
         rawConflicts: 0,
         optimizedConflicts: 0,
@@ -2716,6 +2763,306 @@
       bindTtcdChk("chkPreferDs15Late", "preferDs15Late");
       bindTtcdChk("chkAvoidAfterHours3ShiftDay", "avoidAfterHours3ShiftDay");
       bindTtcdChk("chkAvoidPreTetW22", "avoidPreTetW22");
+
+      const chkAuto = document.getElementById("chkUseAutoSuggest");
+      if (chkAuto) {
+        chkAuto.addEventListener("change", () => {
+          state.useAutoSuggest = chkAuto.checked;
+          saveStorage(AUTO_SUGGEST_STORAGE_KEY, state.useAutoSuggest);
+          recomputeAndRender();
+          showToast(
+            state.useAutoSuggest
+              ? "Đã bật Gợi ý phân bổ tự động của App."
+              : "Đã tắt gợi ý App, quay về Cài đặt cá nhân của bạn."
+          );
+        });
+      }
+      const copyBtn = document.getElementById("copyAutoToUserBtn");
+      if (copyBtn) copyBtn.addEventListener("click", copyAutoPlanToUserSplits);
+      const openSplitsBtn = document.getElementById("openUserSplitsBtn");
+      if (openSplitsBtn) {
+        openSplitsBtn.addEventListener("click", () => {
+          state.settingsOpen = true;
+          if (el.splitsDetails) el.splitsDetails.open = true;
+          renderSettingsPanel();
+        });
+      }
+      return;
+    }
+
+    if (IS_SINGLE_TEACHER) {
+      const tp = teacherPlans[0] || {
+        rawConflicts: 0,
+        optimizedConflicts: 0,
+        reducedConflicts: 0,
+        totalClasses: 0,
+        items: [],
+      };
+      const itemsList = tp.items || [];
+      const freeTotal = itemsList.reduce((acc, it) => acc + (it.freeSessions || 0), 0);
+      const ds14Wks = Array.from(
+        new Set(
+          (state.data.blocks || [])
+            .filter((b) => b.teacher === SINGLE_TEACHER && /^DS 14/i.test(b.classNorm))
+            .flatMap((b) => b.weeks || [])
+        )
+      ).sort((a, b) => a - b);
+      const khtnWks = Array.from(
+        new Set(
+          (state.data.blocks || [])
+            .filter((b) => b.teacher === SINGLE_TEACHER && /^ĐD 21/i.test(b.classNorm))
+            .flatMap((b) => b.weeks || [])
+        )
+      ).sort((a, b) => a - b);
+      const ds14Compact = ds14Wks.length ? formatWeeksCompact(ds14Wks) : "Chưa xếp";
+      const khtnCompact = khtnWks.length ? formatWeeksCompact(khtnWks) : "Chưa xếp";
+      const ds14MaxW = ds14Wks.length ? ds14Wks[ds14Wks.length - 1] : 0;
+      const khtnMinW = khtnWks.length ? khtnWks[0] : 99;
+      const ds14BeforeTttnOk = ds14Wks.length > 0 && ds14MaxW <= 31;
+      const khtnAfterDs14Ok = khtnWks.length > 0 && khtnMinW > ds14MaxW;
+
+      const tetWeeksList =
+        (state.data.khdtCalendar &&
+          state.data.khdtCalendar.globalBlockedWeeks &&
+          state.data.khdtCalendar.globalBlockedWeeks.tet) ||
+        [23, 24, 25];
+      const preTetW = tetWeeksList.length ? Math.min(...tetWeeksList) - 1 : 22;
+      const preTetHits = tp.optPreTetW22Hits || { total: 0, labels: [] };
+      const preTetBadgeCls = preTetHits.total === 0 ? "status-ok" : "status-warn";
+      const preTetBadgeTxt =
+        preTetHits.total === 0 ? "Trống T7, C.T6, S.T6" : `Còn ${preTetHits.labels.join(", ")}`;
+
+      const sessByWeek = new Map();
+      for (const b of state.data.blocks || []) {
+        if (b.teacher !== SINGLE_TEACHER) continue;
+        for (const w of b.weeks || []) {
+          if (!sessByWeek.has(w)) sessByWeek.set(w, new Set());
+          sessByWeek.get(w).add(`${b.thu}|${b.buoi}`);
+        }
+      }
+      const conflictWeeks = new Set(
+        (state.data.conflicts || [])
+          .filter((cf) => cf.teacher === SINGLE_TEACHER)
+          .map((cf) => cf.week)
+      );
+      const rawAllWeeks = (state.data.rawBlocks || [])
+        .filter((b) => b.teacher === SINGLE_TEACHER)
+        .flatMap((b) => b.weeks || []);
+      const minCorrW = rawAllWeeks.length ? Math.min(...rawAllWeeks) : 20;
+      const maxCorrW = rawAllWeeks.length ? Math.max(...rawAllWeeks) : 42;
+      const tetSet = new Set(tetWeeksList);
+      const tttnSet = new Set([34, 35, 36, 37, 38, 39, 40, 41, 42, 43]);
+      const curSelWeekNum = state.selectedWeek !== "ALL" ? parseInt(state.selectedWeek, 10) : null;
+      const corrCells = [];
+      for (let w = minCorrW; w <= maxCorrW; w++) {
+        const cnt = sessByWeek.has(w) ? sessByWeek.get(w).size : 0;
+        const isTet = tetSet.has(w);
+        const isTttn14 = tttnSet.has(w);
+        const hasCf = conflictWeeks.has(w);
+        const clsList = ["corridor-wk"];
+        if (isTet) clsList.push("is-tet");
+        if (!isTet && cnt === 0) clsList.push("is-free");
+        if (hasCf) clsList.push("is-conflict");
+        if (curSelWeekNum === w) clsList.push("is-selected");
+        const gateTag = isTet ? "TẾT" : w === 32 || w === 33 ? "THI" : isTttn14 ? "TTTN" : "";
+        const titleParts = [isTet ? `Tuần ${w}: Nghỉ Tết (KHDT 26-27)` : `Tuần ${w}: ${cnt} buổi`];
+        if (w === 32 || w === 33) titleParts.push("DS 14 Thi HK2");
+        else if (isTttn14) titleParts.push("DS 14 đi TTTN");
+        if (hasCf) titleParts.push("Có xung đột");
+        corrCells.push(`
+          <button type="button" class="${clsList.join(" ")}" data-jump-week="${w}" title="${esc(titleParts.join(" · "))}">
+            <span class="cw-top">
+              <span class="cw-w">W${w}</span>
+              ${gateTag ? `<span class="cw-gate">${gateTag}</span>` : ""}
+            </span>
+            <span class="cw-cnt">${isTet ? "Nghỉ Tết" : cnt ? `${cnt}b` : "Trống"}</span>
+          </button>
+        `);
+      }
+      const corridorHtml = `
+        <section class="corridor-strip" aria-label="Hành lang tuần học kỳ">
+          <div class="corridor-head">
+            <span class="corridor-title">Hành lang học kỳ W${minCorrW}–W${maxCorrW}</span>
+            <div class="corridor-legend">
+              <span class="leg-item"><span class="leg-dot is-tet"></span>Nghỉ Tết (W23–25)</span>
+              <span class="leg-item"><span class="leg-dot is-free"></span>Trống hoàn toàn</span>
+              <span class="leg-meta">Bấm tuần để mở Lưới lịch</span>
+            </div>
+          </div>
+          <div class="corridor-track">${corrCells.join("")}</div>
+        </section>
+      `;
+
+      el.tabSuggest.innerHTML = `
+        <div class="duy-workbench">
+          <aside class="duy-prio-rail" aria-label="Thứ tự ưu tiên xếp lịch GV ${esc(SINGLE_TEACHER)}">
+            <details class="prio-rail-details" open>
+              <summary class="prio-rail-head">
+                <span class="prio-rail-title">Thứ tự ưu tiên (1 ⟶ 3)</span>
+                <span class="status-tag ${state.useAutoSuggest ? "status-ok" : "status-neutral"}">${state.useAutoSuggest ? "Auto" : "Thủ công"}</span>
+              </summary>
+              <div class="prio-rail-body">
+                <div class="rail-master-box">
+                  <label class="suggest-toggle-label">
+                    <input id="chkUseAutoSuggest" type="checkbox" ${state.useAutoSuggest ? "checked" : ""} />
+                    <span>Áp dụng gợi ý App</span>
+                  </label>
+                  <p class="rail-master-desc">${modeDesc}</p>
+                  <div class="rail-actions">
+                    <button id="copyAutoToUserBtn" class="btn btn-sm" type="button" ${totalRules ? "" : "disabled"}>Sao chép sang Cài đặt</button>
+                    <button id="openUserSplitsBtn" class="btn btn-sm btn-ghost" type="button">Sửa thủ công</button>
+                  </div>
+                </div>
+
+                <div class="prio-list">
+                  <label class="prio-row">
+                    <span class="prio-num">1</span>
+                    <input id="chkPreferDs14Early" type="checkbox" ${state.preferDs14Early ? "checked" : ""} />
+                    <span class="prio-copy">
+                      <span class="prio-top">
+                        <span class="prio-name">TH NCKH · DS 14E, 14F trước TTTN</span>
+                        <span class="status-tag ${ds14BeforeTttnOk ? "status-ok" : "status-warn"}">${esc(ds14Compact)}</span>
+                      </span>
+                      <span class="prio-hint">Hoàn tất trước Thi HK2 W32–33 và TTTN W34–43.</span>
+                    </span>
+                  </label>
+
+                  <label class="prio-row">
+                    <span class="prio-num">2</span>
+                    <input id="chkPreferKhtnAfterDs14" type="checkbox" ${state.preferKhtnAfterDs14 ? "checked" : ""} />
+                    <span class="prio-copy">
+                      <span class="prio-top">
+                        <span class="prio-name">KHTN · ĐD 21M–P xếp sau DS 14</span>
+                        <span class="status-tag ${khtnAfterDs14Ok ? "status-ok" : "status-neutral"}">${esc(khtnCompact)}</span>
+                      </span>
+                      <span class="prio-hint">Mỗi nhóm 15h (4 buổi); ưu tiên mở sau khi DS 14 xong (W30–33).</span>
+                    </span>
+                  </label>
+
+                  <label class="prio-row">
+                    <span class="prio-num">2b</span>
+                    <input id="chkPreferKhtnLate" type="checkbox" ${state.preferKhtnLate ? "checked" : ""} />
+                    <span class="prio-copy">
+                      <span class="prio-top">
+                        <span class="prio-name">ĐD 21M–P dời cuối kỳ (W39–42)</span>
+                        <span class="status-tag ${state.preferKhtnLate ? "status-ok" : "status-neutral"}">${state.preferKhtnLate ? "Cuối kỳ" : "Tắt"}</span>
+                      </span>
+                      <span class="prio-hint">Gom sát cuối trước GDQP W43–44 nếu muốn nghỉ hẳn giữa kỳ.</span>
+                    </span>
+                  </label>
+
+                  <label class="prio-row">
+                    <span class="prio-num">3</span>
+                    <input id="chkAvoidPreTetW22" type="checkbox" ${state.avoidPreTetW22 ? "checked" : ""} />
+                    <span class="prio-copy">
+                      <span class="prio-top">
+                        <span class="prio-name">Né W${preTetW} sát Tết (T7 ⟶ C.T6 ⟶ S.T6)</span>
+                        <span class="status-tag ${preTetBadgeCls}">${esc(preTetBadgeTxt)}</span>
+                      </span>
+                      <span class="prio-hint">Bỏ đề xuất buổi sát Tết ở W${preTetW} theo thứ tự T7, Chiều T6, Sáng T6.</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </details>
+          </aside>
+
+          <div class="duy-work-main">
+            <div class="duy-kpi-grid">
+              <div class="duy-kpi-tile">
+                <span class="duy-kpi-label">Trùng lịch giảng</span>
+                <span class="duy-kpi-val">${tp.rawConflicts} ⟶ ${tp.optimizedConflicts} ca</span>
+                <span class="duy-kpi-note">0 xung đột tất cả buổi</span>
+              </div>
+              <div class="duy-kpi-tile">
+                <span class="duy-kpi-label">Ưu tiên 1 · DS 14E, 14F</span>
+                <span class="duy-kpi-val">${esc(ds14Compact)}</span>
+                <span class="duy-kpi-note">${ds14BeforeTttnOk ? "Xong trước Thi HK2 W32–33" : "Kiểm tra tuần cuối"}</span>
+              </div>
+              <div class="duy-kpi-tile">
+                <span class="duy-kpi-label">Ưu tiên 2 · ĐD 21M–P</span>
+                <span class="duy-kpi-val">${esc(khtnCompact)}</span>
+                <span class="duy-kpi-note">${khtnAfterDs14Ok ? "Nối tiếp sau DS 14 (0 chồng tuần)" : "Phân bổ theo khung"}</span>
+              </div>
+              <div class="duy-kpi-tile">
+                <span class="duy-kpi-label">Lớp / Buổi trống</span>
+                <span class="duy-kpi-val">${tp.totalClasses} lớp / ${freeTotal}b</span>
+                <span class="duy-kpi-note">Phần dư thành trống lịch</span>
+              </div>
+            </div>
+
+            ${corridorHtml}
+
+            <div class="table-scroll">
+              <table class="responsive-table">
+                <thead>
+                  <tr>
+                    <th class="num">Ưu tiên</th>
+                    <th>Lớp</th>
+                    <th>Môn học</th>
+                    <th class="num">Định mức / Khung</th>
+                    <th class="num">Buổi set</th>
+                    <th class="num">Set tiết</th>
+                    <th>Phương án gợi ý</th>
+                    <th>Lý do ưu tiên</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+            ${renderScheduleTextSummaryHtml()}
+          </div>
+        </div>
+      `;
+
+      bindScheduleTextCopy(el.tabSuggest);
+      el.tabSuggest.querySelectorAll("[data-jump-week]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const wk = btn.dataset.jumpWeek;
+          if (!wk) return;
+          state.selectedWeek = String(wk);
+          el.weekSelect.value = String(wk);
+          switchTab("grid");
+          renderActiveViews(["grid", "conflicts"]);
+          announce(`Đã mở Lưới lịch Tuần ${wk}`);
+        });
+      });
+
+      const persistSinglePrefs = () => {
+        saveStorage(TTCD_PREFS_STORAGE_KEY, {
+          requireCsskFirst2w: state.requireCsskFirst2w,
+          avoidTtcdBatchStartMonAm: state.avoidTtcdBatchStartMonAm,
+          avoidTtcdBatchEndFriPm: state.avoidTtcdBatchEndFriPm,
+          avoidTtcdFull: state.avoidTtcdFull,
+          requireHs13PreTtcd: state.requireHs13PreTtcd,
+          preferDs14Early: state.preferDs14Early,
+          preferDs15Late: state.preferDs15Late,
+          preferKhtnAfterDs14: state.preferKhtnAfterDs14,
+          preferKhtnLate: state.preferKhtnLate,
+          avoidAfterHours3ShiftDay: state.avoidAfterHours3ShiftDay,
+          avoidPreTetW22: state.avoidPreTetW22,
+          avoidTtcdMonAm: state.avoidTtcdMonAm,
+          avoidTtcdFriPm: state.avoidTtcdFriPm,
+          requirePreTtcd: state.requirePreTtcd,
+        });
+      };
+
+      const bindSingleChk = (id, key) => {
+        const inp = document.getElementById(id);
+        if (!inp) return;
+        inp.addEventListener("change", () => {
+          state[key] = inp.checked;
+          if (key === "preferKhtnLate" && inp.checked) {
+            state.preferKhtnAfterDs14 = true;
+          }
+          persistSinglePrefs();
+          recomputeAndRender();
+        });
+      };
+      bindSingleChk("chkPreferDs14Early", "preferDs14Early");
+      bindSingleChk("chkPreferKhtnAfterDs14", "preferKhtnAfterDs14");
+      bindSingleChk("chkPreferKhtnLate", "preferKhtnLate");
+      bindSingleChk("chkAvoidPreTetW22", "avoidPreTetW22");
 
       const chkAuto = document.getElementById("chkUseAutoSuggest");
       if (chkAuto) {
@@ -3318,6 +3665,8 @@
         requireHs13PreTtcd: Boolean(state.requireHs13PreTtcd),
         preferDs14Early: Boolean(state.preferDs14Early),
         preferDs15Late: Boolean(state.preferDs15Late),
+        preferKhtnAfterDs14: Boolean(state.preferKhtnAfterDs14),
+        preferKhtnLate: Boolean(state.preferKhtnLate),
         avoidAfterHours3ShiftDay: Boolean(state.avoidAfterHours3ShiftDay),
         avoidPreTetW22: Boolean(state.avoidPreTetW22),
         avoidTtcdMonAm: Boolean(state.avoidTtcdMonAm),
@@ -3363,6 +3712,8 @@
       "requireHs13PreTtcd",
       "preferDs14Early",
       "preferDs15Late",
+      "preferKhtnAfterDs14",
+      "preferKhtnLate",
       "avoidAfterHours3ShiftDay",
       "avoidPreTetW22",
       "avoidTtcdMonAm",
@@ -3417,6 +3768,12 @@
     }
     if (typeof obj.preferDs15Late === "boolean") {
       state.preferDs15Late = obj.preferDs15Late;
+    }
+    if (typeof obj.preferKhtnAfterDs14 === "boolean") {
+      state.preferKhtnAfterDs14 = obj.preferKhtnAfterDs14;
+    }
+    if (typeof obj.preferKhtnLate === "boolean") {
+      state.preferKhtnLate = obj.preferKhtnLate;
     }
     if (typeof obj.avoidAfterHours3ShiftDay === "boolean") {
       state.avoidAfterHours3ShiftDay = obj.avoidAfterHours3ShiftDay;
@@ -3508,6 +3865,8 @@
       requireHs13PreTtcd: state.requireHs13PreTtcd,
       preferDs14Early: state.preferDs14Early,
       preferDs15Late: state.preferDs15Late,
+      preferKhtnAfterDs14: state.preferKhtnAfterDs14,
+      preferKhtnLate: state.preferKhtnLate,
       avoidAfterHours3ShiftDay: state.avoidAfterHours3ShiftDay,
       avoidPreTetW22: state.avoidPreTetW22,
       avoidTtcdMonAm: state.avoidTtcdMonAm,

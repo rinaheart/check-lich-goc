@@ -8,6 +8,7 @@ Repo công khai mặc định chỉ chứa **dữ liệu mẫu ẩn danh (Demo)*
 
 - [index.html](index.html): Phiên bản dùng chung cho **4 giảng viên (`Duy`, `Hòa`, `Lài`, `Nhàn`)**.
 - [index-duy.html](index-duy.html): Phiên bản cá nhân cho **GV Duy** với bảng **9 mức ưu tiên (`1 ⟶ 9`)**.
+- [index-hoang.html](index-hoang.html): Phiên bản cá nhân cho **GV Hoang** với thứ tự ưu tiên **TH NCKH (`DS 14E, 14F`)** trước TTTN và **KHTN (`ĐD 21M–P`, 15h/nhóm)** nối tiếp sau DS 14.
 
 ## Cấu trúc thư mục
 
@@ -15,6 +16,7 @@ Repo công khai mặc định chỉ chứa **dữ liệu mẫu ẩn danh (Demo)*
 .
 ├── index.html                    # Trang chính 4 GV (Swiss Academic Wayfinding)
 ├── index-duy.html                # Bản cá nhân GV Duy (9 mức ưu tiên)
+├── index-hoang.html              # Bản cá nhân GV Hoang (DS 14E/F & KHTN ĐD 21M-P)
 ├── favicon.svg                   # Biểu tượng ứng dụng
 ├── _headers                      # HTTP security & caching headers (Cloudflare Pages)
 ├── vercel.json                   # Security headers (CSP/XFO/nosniff) & Cache-Control

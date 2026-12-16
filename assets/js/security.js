@@ -176,7 +176,10 @@
       throw new Error("JSON thiếu cấu trúc lịch giảng hợp lệ (rawBlocks/allAssignments).");
     }
 
-    const validTeachers = new Set(Array.isArray(rules && rules.teachers) ? rules.teachers : []);
+    const validTeachers = new Set([
+      ...(Array.isArray(rules && rules.teachers) ? rules.teachers : []),
+      ...(Array.isArray(rules && rules.extraTeachers) ? rules.extraTeachers : []),
+    ]);
     const sanitizeTeacher = (val) => {
       const t = safeStr(val, 60).trim();
       if (validTeachers.size && !validTeachers.has(t)) return "";
