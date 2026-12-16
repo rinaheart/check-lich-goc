@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "tdyclass-lichgiang-hk2",
+  "name": "check-lich-goc",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
